@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Assistant – Kartentest</title>
+<style>
+  :root {
+    --primary-color: #03a9f4; --text-primary-color: #fff; --primary-text-color: #212121;
+    --secondary-text-color: #727272; --card-background-color: #fff; --divider-color: #e0e0e0;
+    --secondary-background-color: #f5f5f5; --error-color: #db4437; --success-color: #43a047;
+  }
+  body.dunkel {
+    --primary-text-color: #e1e1e1; --secondary-text-color: #9b9b9b; --card-background-color: #1c1c1c;
+    --divider-color: rgba(225,225,225,.12); --secondary-background-color: #282828; background: #111;
+  }
+  body { margin: 0; padding: 8px; background: #fafafa; font-family: Roboto, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<div id="platz"></div>
+<script>
+  // Schein-Verbindung im Stil von home-assistant-js-websocket
+  var parameter = new URLSearchParams(location.search);
+  if (parameter.get("dunkel")) document.body.className = "dunkel";
+  var hoerer = {};
+  var abos = [];
+  var conn = {
+    connected: true,
+    addEventListener: function (t, f) { (hoerer[t] = hoerer[t] || []).push(f); },
+    removeEventListener: function (t, f) { hoerer[t] = (hoerer[t] || []).filter(function (x) { return x !== f; }); },
+    // Wie in HA: Abo-Ereignisse zum Befehl kommen vor der Befehlsantwort an
+    sendMessagePromise: function (msg) {
+      if (!conn.connected) return Promise.reject(new Error("Verbindung getrennt"));
+      return fetch("/msg", { method: "POST", body: JSON.stringify(msg) })
+        .then(function (r) { return r.json(); })
+        .then(function (antwort) {
+          return Promise.all(abos.map(function (f) { return f(); })).then(function () { return antwort; });
+        });
+    },
+    subscribeMessage: function (cb, msg) {
+      var letzte = -1, aktiv = true;
+      function holen() {
+        if (!aktiv || !conn.connected) return Promise.resolve();
+        return fetch("/stand?station=" + msg.station).then(function (r) { return r.json(); }).then(function (d) {
+          if (d.version !== letzte) { letzte = d.version; cb(d.stand); }
+        }).catch(function () {});
+      }
+      abos.push(holen);
+      function abfragen() {
+        if (!aktiv) return;
+        holen();
+        setTimeout(abfragen, 1000);
+      }
+      return fetch("/stand?station=" + msg.station).then(function (r) {
+        if (!r.ok) throw new Error("Station unbekannt");
+        abfragen();
+        return function () { aktiv = false; };
+      });
+    },
+  };
+  window.trennen = function () { conn.connected = false; (hoerer.disconnected || []).forEach(function (f) { f(); }); };
+  window.verbinden = function () { conn.connected = true; (hoerer.ready || []).forEach(function (f) { f(); }); };
+  window.taster = function (tischende) { return fetch("/msg", { method: "POST", body: JSON.stringify({ type: "test/taster", station: "tischtennisplatte", tischende: tischende }) }).then(function (r) { return r.json(); }).then(function (x) { return Promise.all(abos.map(function (f) { return f(); })).then(function () { return x; }); }); };
+  window.befehl = function (befehl, daten) { return conn.sendMessagePromise({ type: "game_assistant/befehl", befehl: befehl, daten: daten, aktion_id: String(Math.random()) }); };
+</script>
+<script src="/karte.js"></script>
+<script>
+  var karte = document.createElement("game-assistant-card");
+  karte.setConfig({ titel: parameter.get("titel") || undefined, station: parameter.get("station") || "tischtennisplatte", modus: parameter.get("modus") || "bedienung", hoehe: parameter.get("hoehe") || "calc(100vh - 120px)", spiele: parameter.get("spiele") || undefined, archiv: parameter.get("archiv") !== "0" });
+  karte.hass = { connection: conn, language: "de" };
+  document.getElementById("platz").appendChild(karte);
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Game Assistant einrichten",
+        "description": "Stationen sind Spielorte, z. B. Tischtennisplatte und Dartscheibe. Weitere lassen sich später in den Optionen anlegen.",
+        "data": {
+          "station_1": "Erste Station",
+          "station_2": "Zweite Station (leer lassen für keine)"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Game Assistant ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Game Assistant",
+        "menu_options": {
+          "station_hinzufuegen": "Station hinzufügen",
+          "station_entfernen": "Station entfernen",
+          "taster_hinzufuegen": "Taster zuordnen",
+          "taster_entfernen": "Taster entfernen",
+          "testanzeige": "Testanzeige: zuletzt erkannter Druck"
+        }
+      },
+      "station_hinzufuegen": {
+        "title": "Station hinzufügen",
+        "data": {
+          "name": "Name"
+        }
+      },
+      "station_entfernen": {
+        "title": "Station entfernen",
+        "description": "Laufende Spiele dieser Station bleiben gespeichert, sind aber nicht mehr erreichbar. Die zugeordneten Taster werden entfernt.",
+        "data": {
+          "station": "Station"
+        }
+      },
+      "taster_hinzufuegen": {
+        "title": "Taster zuordnen",
+        "description": "Unterstützt werden event-, input_button-, button- und binary_sensor-Entitäten. Ein kurzer Druck zählt einen Punkt für die Seite, die gerade an diesem Tischende steht.",
+        "data": {
+          "station": "Station",
+          "entity_id": "Taster"
+        }
+      },
+      "taster_details": {
+        "title": "Taster {entity_id}",
+        "data": {
+          "ereignistyp": "Ereignistyp (kurzer Druck)",
+          "tischende": "Tischende",
+          "entprellung_ms": "Entprellung"
+        }
+      },
+      "taster_entfernen": {
+        "title": "Taster entfernen",
+        "data": {
+          "taster": "Taster"
+        }
+      },
+      "testanzeige": {
+        "title": "Testanzeige",
+        "description": "{druck}\n\nTaster drücken und mit „Absenden“ die Anzeige aktualisieren.",
+        "data": {
+          "schliessen": "Testanzeige schließen"
+        }
+      }
+    },
+    "error": {
+      "name_fehlt": "Bitte einen Namen eingeben.",
+      "name_doppelt": "Diesen Namen gibt es schon."
+    },
+    "abort": {
+      "testanzeige_beendet": "Testanzeige geschlossen."
+    }
+  },
+  "selector": {
+    "tischende": {
+      "options": {
+        "links": "Links",
+        "rechts": "Rechts"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "station": {
+        "name": "Status",
+        "state": {
+          "frei": "Frei",
+          "laeuft": "Läuft",
+          "beendet": "Beendet"
+        },
+        "state_attributes": {
+          "spiel": {
+            "name": "Spiel"
+          },
+          "seiten": {
+            "name": "Seiten"
+          },
+          "stand": {
+            "name": "Stand"
+          },
+          "am_zug": {
+            "name": "Am Zug"
+          }
+        }
+      },
+      "spiele": {
+        "name": "{spiel} Spiele"
+      },
+      "siege": {
+        "name": "{spiel} Siege"
+      },
+      "turniersiege": {
+        "name": "{spiel} Turniersiege"
+      },
+      "spielwert": {
+        "name": "{spiel} {wert}"
+      }
+    },
+    "event": {
+      "ereignis": {
+        "name": "Ereignis",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "punkt": "Punkt",
+              "satz_beendet": "Satz beendet",
+              "leg_beendet": "Leg beendet",
+              "spiel_beendet": "Spiel beendet",
+              "turnier_beendet": "Turnier beendet"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "punkt": {
+      "name": "Punkt",
+      "description": "Zählt einen Punkt an einer Station, wie ein Taster am Tischende oder direkt für eine Seite.",
+      "fields": {
+        "tischende": {
+          "name": "Tischende",
+          "description": "Links oder rechts. Zählt für die Seite, die gerade dort steht."
+        },
+        "seite": {
+          "name": "Seite",
+          "description": "Alternativ die Seite (1, 2 …) unabhängig vom Tischende."
+        }
+      }
+    },
+    "rueckgaengig": {
+      "name": "Rückgängig",
+      "description": "Nimmt das letzte Ereignis an einer Station zurück."
+    },
+    "dart_wurf": {
+      "name": "Dartwurf",
+      "description": "Liefert einen einzelnen Dart, z. B. von einer Kamera. Gleiche Prüfung wie die Karte.",
+      "fields": {
+        "feld": {
+          "name": "Feld",
+          "description": "1 bis 20, 25 oder 50 (Bull), 0 = daneben."
+        },
+        "faktor": {
+          "name": "Faktor",
+          "description": "1 = Single, 2 = Double, 3 = Triple."
+        },
+        "winkel": {
+          "name": "Winkel",
+          "description": "Position: Winkel in Grad, 0 = oben, im Uhrzeigersinn."
+        },
+        "abstand_mm": {
+          "name": "Abstand",
+          "description": "Position: Abstand zur Mitte in mm (echte Scheibenmaße)."
+        },
+        "sicherheit": {
+          "name": "Sicherheit",
+          "description": "Erkennungssicherheit 0 bis 1."
+        },
+        "aktion_id": {
+          "name": "Aktions-ID",
+          "description": "Eindeutige ID. Doppelt gesendete Würfe zählen nur einmal."
+        }
+      }
+    },
+    "aufnahme_beenden": {
+      "name": "Aufnahme beenden",
+      "description": "Schließt die laufende Dart-Aufnahme ab, fehlende Darts zählen als daneben. Ohne Wurf in der Aufnahme keine Wirkung."
+    }
+  }
+}

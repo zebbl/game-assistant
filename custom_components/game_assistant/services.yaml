@@ -1,0 +1,76 @@
+punkt:
+  target:
+    entity:
+      integration: game_assistant
+      domain: sensor
+  fields:
+    tischende:
+      selector:
+        select:
+          options:
+            - links
+            - rechts
+          translation_key: tischende
+    seite:
+      selector:
+        number:
+          min: 1
+          max: 8
+          mode: box
+
+rueckgaengig:
+  target:
+    entity:
+      integration: game_assistant
+      domain: sensor
+
+dart_wurf:
+  target:
+    entity:
+      integration: game_assistant
+      domain: sensor
+  fields:
+    feld:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 50
+          mode: box
+    faktor:
+      default: 1
+      selector:
+        number:
+          min: 0
+          max: 3
+          mode: box
+    winkel:
+      selector:
+        number:
+          min: -360
+          max: 360
+          step: 0.1
+          mode: box
+    abstand_mm:
+      selector:
+        number:
+          min: 0
+          max: 300
+          step: 0.1
+          mode: box
+    sicherheit:
+      selector:
+        number:
+          min: 0
+          max: 1
+          step: 0.01
+          mode: box
+    aktion_id:
+      selector:
+        text:
+
+aufnahme_beenden:
+  target:
+    entity:
+      integration: game_assistant
+      domain: sensor
