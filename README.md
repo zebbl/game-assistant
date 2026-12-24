@@ -27,7 +27,8 @@ Weitere Bilder: [`doku/bilder/`](doku/bilder/).
 
 ## Installation
 
-1. Ordner `custom_components/game_assistant` nach `<config>/custom_components/` kopieren (oder `deploy.ps1` anpassen, siehe unten).
+1. **Marketplace (HACS):** *Benutzerdefinierte Repositories* → `https://github.com/zebbl/game-assistant`, Typ *Integration* → installieren. Updates erscheinen danach unter *Einstellungen → Updates*.
+   **Manuell:** Ordner `custom_components/game_assistant` nach `<config>/custom_components/` kopieren (oder `deploy.ps1`, siehe unten).
 2. Home Assistant neu starten.
 3. *Einstellungen → Geräte & Dienste → Integration hinzufügen → Game Assistant.*
 4. Unter *Konfigurieren* Stationen anlegen (z. B. „Tischtennisplatte“, „Dartscheibe“) und optional Taster den Tischenden zuordnen. Die *Testanzeige* zeigt den zuletzt erkannten Tastendruck.

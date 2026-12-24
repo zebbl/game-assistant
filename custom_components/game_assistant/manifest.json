@@ -1,7 +1,7 @@
 {
   "domain": "game_assistant",
   "name": "Game Assistant",
-  "codeowners": [],
+  "codeowners": ["@zebbl"],
   "config_flow": true,
   "dependencies": ["frontend", "http", "websocket_api"],
   "documentation": "https://github.com/zebbl/game-assistant",
