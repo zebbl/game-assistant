@@ -190,7 +190,7 @@
     ".haelfte{flex:1 1 50%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;border:none;margin:0;padding:8px;background:rgba(127,127,127,.07);text-align:center;overflow:hidden;touch-action:manipulation}",
     ".haelfte+.haelfte{border-left:2px solid var(--divider-color,#ccc)}",
     ".haelfte.druck{background:rgba(127,127,127,.28)}",
-    ".haelfte .name{font-size:22px;font-weight:600;line-height:1.2}",
+    ".haelfte .name{font-size:22px;font-weight:600;line-height:1.2;max-width:100%;word-wrap:break-word}",
     ".haelfte .spielername{display:inline-block;margin:2px 4px;font-size:17px;line-height:1.5;padding:0 6px;border-radius:6px}",
     ".haelfte .spielername.auf{background:var(--primary-color);color:var(--text-primary-color,#fff)}",
     ".haelfte .spielername.rueck{outline:2px solid var(--primary-color)}",
@@ -278,9 +278,10 @@
     ".naechstes .wer{font-size:22px;font-weight:700;margin:4px 0}",
     /* Anzeige-Modus */
     ".anzeige .haelfte{background:none}",
-    "@media (orientation:landscape){.haelfte .punkte{font-size:26vh}.anzeige .haelfte .punkte{font-size:38vh}}",
-    "@media (orientation:landscape) and (max-height:500px){.haelfte{padding:2px 8px}.haelfte .punkte{font-size:18vh;margin:0}.haelfte .auf-marke{margin-top:2px;padding:2px 10px;font-size:15px}.haelfte .name{font-size:18px}.haelfte .satzstand{font-size:14px}.haelfte .spielername{display:inline-block;margin:1px 3px;font-size:15px}.saetze{min-height:48px;padding:0 8px}.leiste{padding:4px 8px}}",
-    "@media (orientation:portrait){.haelfte .punkte{font-size:16vh}.anzeige .haelfte .punkte{font-size:22vh}}",
+    /* Namen wachsen mit der Bildschirmhöhe wie die Punkte, damit sie aus der Ferne lesbar sind */
+    "@media (orientation:landscape){.haelfte .punkte{font-size:26vh}.anzeige .haelfte .punkte{font-size:38vh}.haelfte .name{font-size:7vh}.haelfte .spielername{font-size:5vh}.anzeige .haelfte .name{font-size:9vh}.anzeige .haelfte .spielername{font-size:6.5vh}}",
+    "@media (orientation:landscape) and (max-height:500px){.haelfte{padding:2px 8px}.haelfte .punkte{font-size:18vh;margin:0}.haelfte .auf-marke{margin-top:2px;padding:2px 10px;font-size:15px}.haelfte .name{font-size:7vh}.haelfte .satzstand{font-size:14px}.haelfte .spielername{display:inline-block;margin:1px 3px;font-size:5.5vh}.saetze{min-height:48px;padding:0 8px}.leiste{padding:4px 8px}}",
+    "@media (orientation:portrait){.haelfte .punkte{font-size:16vh}.anzeige .haelfte .punkte{font-size:22vh}.haelfte .name{font-size:4.5vh}.haelfte .spielername{font-size:3.5vh}.anzeige .haelfte .name{font-size:6vh}.anzeige .haelfte .spielername{font-size:4.5vh}}",
     "@media (max-width:500px){.haelfte .name{font-size:18px}.dspieler .rest{font-size:28px}.nav{padding:0 8px;font-size:14px}}",
   ].join("\n");
 
